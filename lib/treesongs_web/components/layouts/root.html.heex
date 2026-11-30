@@ -6,11 +6,22 @@
     <meta name="csrf-token" content={get_csrf_token()} />
     <.live_title default="Treesongs" suffix=" | Treesongs" phx-no-format>{assigns[:page_title]}</.live_title>
     <TreesongsWeb.SEO.meta title={assigns[:page_title]} seo={assigns[:seo]} />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" type="image/x-icon" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
     <link rel="icon" href={~p"/images/icon.svg"} type="image/svg+xml" />
-    <link rel="apple-touch-icon" href={~p"/images/apple-touch-icon.png"} />
+    <link rel="icon" href={~p"/images/icon-192.png"} sizes="192x192" type="image/png" />
+    <link
+      rel="apple-touch-icon"
+      href={~p"/images/apple-touch-icon.png"}
+      sizes="180x180"
+      type="image/png"
+    />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#112e24" />
+    <meta name="application-name" content="Treesongs" />
+    <meta name="apple-mobile-web-app-title" content="Treesongs" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link
       rel="preload"
       href="/fonts/marcellus-latin-400-normal.woff2"

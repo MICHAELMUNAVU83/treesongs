@@ -1,12 +1,27 @@
 {
+  "id": "/",
   "name": "Treesongs Limuru",
   "short_name": "Treesongs",
+  "description": "Explore plots for sale at Treesongs, a master-planned residential estate in Limuru, Kenya.",
+  "lang": "en-KE",
   "start_url": "/",
-  "display": "browser",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#112e24",
   "theme_color": "#112e24",
   "icons": [
-    { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
