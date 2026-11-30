@@ -43,12 +43,12 @@ if config_env() == :dev do
       web_console_logger: true,
       patterns: [
         # Static assets, except user uploads
-        ~r"priv/static/(?!uploads/).*\.(js|css|png|jpeg|jpg|gif|svg)$"E,
+        ~r"priv/static/(?!uploads/).*\.(js|css|png|jpeg|jpg|gif|svg)\z",
         # Gettext translations
-        ~r"priv/gettext/.*\.po$"E,
+        ~r"priv/gettext/.*\.po\z",
         # Router, Controllers, LiveViews and LiveComponents
-        ~r"lib/treesongs_web/router\.ex$"E,
-        ~r"lib/treesongs_web/(controllers|live|components)/.*\.(ex|heex)$"E
+        ~r"lib/treesongs_web/router\.ex\z",
+        ~r"lib/treesongs_web/(controllers|live|components)/.*\.(ex|heex)\z"
       ]
     ]
 end
