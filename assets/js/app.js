@@ -33,7 +33,6 @@ const HeroCarousel = {
     this.status = this.el.querySelector("[data-hero-status]")
     this.activeIndex = 0
     this.userPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    this.temporarilyPaused = false
 
     this.show = (index, announce = true) => {
       this.activeIndex = (index + this.slides.length) % this.slides.length
@@ -65,8 +64,8 @@ const HeroCarousel = {
     this.schedule = () => {
       window.clearInterval(this.timer)
 
-      if (!this.userPaused && !this.temporarilyPaused && !document.hidden) {
-        this.timer = window.setInterval(() => this.show(this.activeIndex + 1, false), 7000)
+      if (!this.userPaused && !document.hidden) {
+        this.timer = window.setInterval(() => this.show(this.activeIndex + 1, false), 6000)
       }
     }
 
@@ -87,14 +86,6 @@ const HeroCarousel = {
       if (event.key === "ArrowLeft") this.previous()
       if (event.key === "ArrowRight") this.next()
     }
-    this.onMouseEnter = () => {
-      this.temporarilyPaused = true
-      this.schedule()
-    }
-    this.onMouseLeave = () => {
-      this.temporarilyPaused = false
-      this.schedule()
-    }
     this.onVisibilityChange = () => this.schedule()
 
     this.el.querySelector("[data-hero-previous]").addEventListener("click", this.previous)
@@ -105,8 +96,6 @@ const HeroCarousel = {
       this.schedule()
     }))
     this.el.addEventListener("keydown", this.onKeydown)
-    this.el.addEventListener("mouseenter", this.onMouseEnter)
-    this.el.addEventListener("mouseleave", this.onMouseLeave)
     document.addEventListener("visibilitychange", this.onVisibilityChange)
 
     this.updatePauseButton()
