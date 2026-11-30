@@ -107,6 +107,20 @@ h1, h2 { font-family: var(--font-display); font-weight: 400; text-wrap: balance;
 
 .landing-photo { animation: hero-settle 2.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes hero-settle { from { transform: scale(1.06); } }
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  z-index: -20;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1200ms ease, visibility 0s linear 1200ms;
+}
+.hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.hero-dot[aria-current="true"] { width: 2rem; background-color: white; }
 .photo-shade {
   background:
     linear-gradient(to top, rgb(9 26 19 / 0.92), rgb(9 26 19 / 0.6) 38%, transparent 72%),
@@ -132,9 +146,6 @@ h1, h2 { font-family: var(--font-display); font-weight: 400; text-wrap: balance;
   to { transform: scale(1.18) translate(-4%, -2.5%); }
 }
 .is-paused .landing-drift { animation-play-state: paused; }
-.drift-play, .is-paused .drift-pause { display: none; }
-.is-paused .drift-play { display: inline-block; }
-@media (prefers-reduced-motion: reduce) { #hero-motion { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

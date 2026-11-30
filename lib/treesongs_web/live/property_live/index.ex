@@ -246,9 +246,18 @@ defmodule TreesongsWeb.PropertyLive.Index do
     <Layouts.app flash={@flash} current_scope={@current_scope} wide>
       <section
         id="hero"
+        phx-hook="HeroCarousel"
+        aria-roledescription="carousel"
+        aria-label="Life at Treesongs"
         class="relative isolate -mt-15 flex min-h-[100svh] items-end overflow-hidden bg-forest-900 text-white"
       >
-        <picture>
+        <picture
+          id="hero-slide-1"
+          data-hero-slide
+          data-slide-label="Homes among the tea hills"
+          aria-hidden="false"
+          class="hero-slide is-active"
+        >
           <source
             media="(max-width: 640px) and (orientation: portrait)"
             srcset={"#{photo_src("hero-portrait", 800)} 800w, #{photo_src("hero-portrait", 1600)} 976w"}
@@ -263,16 +272,57 @@ defmodule TreesongsWeb.PropertyLive.Index do
             class="landing-drift absolute inset-0 -z-20 size-full object-cover"
           />
         </picture>
+        <picture
+          id="hero-slide-2"
+          data-hero-slide
+          data-slide-label="A warm evening at home"
+          aria-hidden="true"
+          class="hero-slide"
+        >
+          <source
+            srcset={"#{photo_src("house-dusk", 800)} 800w, #{photo_src("house-dusk", 1600)} 1600w"}
+            sizes="100vw"
+          />
+          <img
+            src={photo_src("house-dusk", 1600)}
+            alt="A contemporary Treesongs home glowing warmly at dusk"
+            width="1600"
+            height="900"
+            loading="eager"
+            class="landing-drift absolute inset-0 -z-20 size-full object-cover object-center"
+          />
+        </picture>
+        <picture
+          id="hero-slide-3"
+          data-hero-slide
+          data-slide-label="Evenings beside the lake"
+          aria-hidden="true"
+          class="hero-slide"
+        >
+          <source
+            srcset={"#{photo_src("lake", 800)} 800w, #{photo_src("lake", 1600)} 1600w"}
+            sizes="100vw"
+          />
+          <img
+            src={photo_src("lake", 1600)}
+            alt="A family and horses beside the lake at sunset"
+            width="1600"
+            height="900"
+            loading="lazy"
+            class="landing-drift absolute inset-0 -z-20 size-full object-cover object-center"
+          />
+        </picture>
         <div class="photo-shade absolute inset-0 -z-10"></div>
         <button
           id="hero-motion"
           type="button"
-          aria-label="Pause or play background motion"
-          phx-click={JS.toggle_class("is-paused", to: "#hero")}
+          data-hero-pause
+          aria-label="Pause carousel"
+          aria-pressed="false"
           class="absolute right-4 top-20 grid size-11 cursor-pointer place-items-center rounded-full bg-forest-900/40 transition hover:bg-forest-900/80 sm:right-8"
         >
-          <span class="drift-pause"><.icon name="hero-pause-mini" class="block size-5" /></span>
-          <span class="drift-play"><.icon name="hero-play-mini" class="block size-5" /></span>
+          <span data-pause-icon><.icon name="hero-pause-mini" class="block size-5" /></span>
+          <span data-play-icon class="hidden"><.icon name="hero-play-mini" class="block size-5" /></span>
         </button>
         <div class="mx-auto grid w-full max-w-7xl items-end gap-8 px-4 pb-10 pt-32 sm:px-8 sm:pb-14 lg:grid-cols-[1fr_22rem] lg:gap-16">
           <h1 class="text-5xl leading-[1.05] sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
@@ -295,6 +345,41 @@ defmodule TreesongsWeb.PropertyLive.Index do
                 @from_price
               )}</span>
             </p>
+            <div class="mt-7 flex items-center gap-3" aria-label="Choose a hero image">
+              <button
+                id="hero-previous"
+                type="button"
+                data-hero-previous
+                aria-label="Previous image"
+                class="grid size-10 cursor-pointer place-items-center rounded-full border border-white/35 transition hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <.icon name="hero-chevron-left-mini" class="size-5" />
+              </button>
+              <div class="flex gap-2" role="group" aria-label="Hero images">
+                <button
+                  :for={index <- 0..2}
+                  id={"hero-dot-#{index + 1}"}
+                  type="button"
+                  data-hero-dot={index}
+                  aria-label={"Show image #{index + 1}"}
+                  aria-controls={"hero-slide-#{index + 1}"}
+                  aria-current={if(index == 0, do: "true", else: "false")}
+                  class="hero-dot size-2.5 cursor-pointer rounded-full bg-white/45 transition"
+                ></button>
+              </div>
+              <button
+                id="hero-next"
+                type="button"
+                data-hero-next
+                aria-label="Next image"
+                class="grid size-10 cursor-pointer place-items-center rounded-full border border-white/35 transition hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <.icon name="hero-chevron-right-mini" class="size-5" />
+              </button>
+              <p data-hero-status class="sr-only" aria-live="polite" aria-atomic="true">
+                Image 1 of 3: Homes among the tea hills
+              </p>
+            </div>
           </div>
         </div>
       </section>

@@ -30,6 +30,32 @@ defmodule TreesongsWeb.PropertyLive.IndexTest do
     end
   end
 
+  test "renders an accessible hero carousel with controls", %{conn: conn} do
+    {:ok, view, _} = live(conn, ~p"/")
+
+    assert has_element?(view, "#hero[phx-hook='HeroCarousel'][aria-roledescription='carousel']")
+    assert has_element?(view, "#hero-slide-1.is-active[aria-hidden='false']")
+    assert has_element?(view, "#hero-slide-2[aria-hidden='true']")
+    assert has_element?(view, "#hero-slide-3[aria-hidden='true']")
+    assert has_element?(view, "#hero-previous[aria-label='Previous image']")
+    assert has_element?(view, "#hero-next[aria-label='Next image']")
+    assert has_element?(view, "#hero-motion[aria-label='Pause carousel']")
+
+    for index <- 1..3 do
+      assert has_element?(view, "#hero-dot-#{index}[aria-controls='hero-slide-#{index}']")
+    end
+  end
+
+  test "credits the site developer in the public footer", %{conn: conn} do
+    {:ok, view, _} = live(conn, ~p"/")
+
+    assert has_element?(
+             view,
+             "#developer-credit[href='https://michaelmunavu.com'][target='_blank'][rel='noopener noreferrer']",
+             "Michael Munavu"
+           )
+  end
+
   test "filters through the form and the URL", %{conn: conn} do
     {:ok, view, _} = live(conn, ~p"/")
     view |> form("#plot-filters", filters: %{collection: "estate_acre"}) |> render_change()

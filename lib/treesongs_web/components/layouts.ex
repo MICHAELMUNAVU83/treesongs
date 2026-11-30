@@ -60,19 +60,33 @@ defmodule TreesongsWeb.Layouts do
     </main>
 
     <footer :if={@wide or not @admin?} class="bg-forest-900 py-12 text-sm text-forest-100">
-      <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-8 md:flex-row md:justify-between">
-        <div class="space-y-1">
-          <.logo class="mb-3 h-9 w-auto" />
-          <p>Riversprings Properties Ltd</p>
-          <p :if={@contact[:address]}>{@contact[:address]}</p>
-          <p :if={@contact[:phone]}><a href={"tel:#{@contact[:phone]}"}>{@contact[:phone]}</a></p>
-          <p class="pt-3 text-forest-300">
-            Master plan: L.Arch Gloria Maingi &amp; Arch Caleb Toroitich
+      <div class="mx-auto max-w-7xl px-4 sm:px-8">
+        <div class="flex flex-col gap-8 md:flex-row md:justify-between">
+          <div class="space-y-1">
+            <.logo class="mb-3 h-9 w-auto" />
+            <p>Riversprings Properties Ltd</p>
+            <p :if={@contact[:address]}>{@contact[:address]}</p>
+            <p :if={@contact[:phone]}><a href={"tel:#{@contact[:phone]}"}>{@contact[:phone]}</a></p>
+            <p class="pt-3 text-forest-300">
+              Master plan: L.Arch Gloria Maingi &amp; Arch Caleb Toroitich
+            </p>
+          </div>
+          <p class="max-w-md text-forest-300">
+            Prices, sizes and features are indicative and subject to final survey, approvals and
+            availability. This website does not constitute an offer.
           </p>
         </div>
-        <p class="max-w-md text-forest-300">
-          Prices, sizes and features are indicative and subject to final survey, approvals and
-          availability. This website does not constitute an offer.
+        <p class="mt-10 border-t border-white/15 pt-5 text-forest-300">
+          Developed by
+          <a
+            id="developer-credit"
+            href="https://michaelmunavu.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-forest-100 underline decoration-gold-500/70 underline-offset-4 transition hover:text-gold-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300"
+          >
+            Michael Munavu
+          </a>
         </p>
       </div>
     </footer>

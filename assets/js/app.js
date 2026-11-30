@@ -25,11 +25,106 @@ import {LiveSocket} from "phoenix_live_view"
 import {hooks as colocatedHooks} from "phoenix-colocated/treesongs"
 import topbar from "../vendor/topbar"
 
+const HeroCarousel = {
+  mounted() {
+    this.slides = [...this.el.querySelectorAll("[data-hero-slide]")]
+    this.dots = [...this.el.querySelectorAll("[data-hero-dot]")]
+    this.pauseButton = this.el.querySelector("[data-hero-pause]")
+    this.status = this.el.querySelector("[data-hero-status]")
+    this.activeIndex = 0
+    this.userPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    this.temporarilyPaused = false
+
+    this.show = (index, announce = true) => {
+      this.activeIndex = (index + this.slides.length) % this.slides.length
+
+      this.slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === this.activeIndex
+        slide.classList.toggle("is-active", active)
+        slide.setAttribute("aria-hidden", active ? "false" : "true")
+      })
+
+      this.dots.forEach((dot, dotIndex) => {
+        dot.setAttribute("aria-current", dotIndex === this.activeIndex ? "true" : "false")
+      })
+
+      if (announce && this.status) {
+        const label = this.slides[this.activeIndex].dataset.slideLabel
+        this.status.textContent = `Image ${this.activeIndex + 1} of ${this.slides.length}: ${label}`
+      }
+    }
+
+    this.updatePauseButton = () => {
+      this.el.classList.toggle("is-paused", this.userPaused)
+      this.pauseButton.setAttribute("aria-pressed", this.userPaused ? "true" : "false")
+      this.pauseButton.setAttribute("aria-label", this.userPaused ? "Play carousel" : "Pause carousel")
+      this.pauseButton.querySelector("[data-pause-icon]").classList.toggle("hidden", this.userPaused)
+      this.pauseButton.querySelector("[data-play-icon]").classList.toggle("hidden", !this.userPaused)
+    }
+
+    this.schedule = () => {
+      window.clearInterval(this.timer)
+
+      if (!this.userPaused && !this.temporarilyPaused && !document.hidden) {
+        this.timer = window.setInterval(() => this.show(this.activeIndex + 1, false), 7000)
+      }
+    }
+
+    this.previous = () => {
+      this.show(this.activeIndex - 1)
+      this.schedule()
+    }
+    this.next = () => {
+      this.show(this.activeIndex + 1)
+      this.schedule()
+    }
+    this.togglePause = () => {
+      this.userPaused = !this.userPaused
+      this.updatePauseButton()
+      this.schedule()
+    }
+    this.onKeydown = event => {
+      if (event.key === "ArrowLeft") this.previous()
+      if (event.key === "ArrowRight") this.next()
+    }
+    this.onMouseEnter = () => {
+      this.temporarilyPaused = true
+      this.schedule()
+    }
+    this.onMouseLeave = () => {
+      this.temporarilyPaused = false
+      this.schedule()
+    }
+    this.onVisibilityChange = () => this.schedule()
+
+    this.el.querySelector("[data-hero-previous]").addEventListener("click", this.previous)
+    this.el.querySelector("[data-hero-next]").addEventListener("click", this.next)
+    this.pauseButton.addEventListener("click", this.togglePause)
+    this.dots.forEach((dot, index) => dot.addEventListener("click", () => {
+      this.show(index)
+      this.schedule()
+    }))
+    this.el.addEventListener("keydown", this.onKeydown)
+    this.el.addEventListener("mouseenter", this.onMouseEnter)
+    this.el.addEventListener("mouseleave", this.onMouseLeave)
+    document.addEventListener("visibilitychange", this.onVisibilityChange)
+
+    this.updatePauseButton()
+    this.show(0, false)
+    this.schedule()
+  },
+
+  destroyed() {
+    window.clearInterval(this.timer)
+    document.removeEventListener("visibilitychange", this.onVisibilityChange)
+  },
+}
+
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   params: {_csrf_token: csrfToken},
-  hooks: {...colocatedHooks},
+  hooks: {...colocatedHooks, HeroCarousel},
 })
 
 // Show progress bar on live navigation and form submits
