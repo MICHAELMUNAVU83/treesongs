@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <.live_title default="Treesongs" suffix=" | Treesongs" phx-no-format>{assigns[:page_title]}</.live_title>
+    <TreesongsWeb.SEO.meta title={assigns[:page_title]} seo={assigns[:seo]} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href={~p"/images/icon.svg"} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={~p"/images/apple-touch-icon.png"} />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#112e24" />
+    <link
+      rel="preload"
+      href="/fonts/marcellus-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
+    </script>
+  </head>
+  <body>
+    {@inner_content}
+  </body>
+</html>

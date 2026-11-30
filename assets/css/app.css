@@ -1,0 +1,142 @@
+/* See the Tailwind configuration guide for advanced usage
+   https://tailwindcss.com/docs/configuration */
+
+@import "tailwindcss" source(none);
+@import "phoenix-colocated/treesongs/colocated.css";
+@source "../css";
+@source "../js";
+@source "../../lib/treesongs_web";
+/* Required for Tailwind to automatically pick up changes in colocated CSS files in dev */
+@source "../../_build/dev/phoenix-colocated/treesongs/*/";
+
+/* A Tailwind plugin that makes "hero-#{ICON}" classes available.
+   The heroicons installation itself is managed by your mix.exs */
+@plugin "../vendor/heroicons";
+
+@font-face {
+  font-family: "Marcellus";
+  src: url("/fonts/marcellus-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Marcellus", Georgia, serif;
+  --color-forest-50: #f1f6f2;
+  --color-forest-100: #dde9e0;
+  --color-forest-300: #9fc0aa;
+  --color-forest-500: #4a7c63;
+  --color-forest-700: #1f4e3d;
+  --color-forest-800: #183f31;
+  --color-forest-900: #112e24;
+  --color-gold-300: #e6cf8e;
+  --color-gold-500: #c9a227;
+  --color-gold-700: #7d6212;
+  --color-paper: #fbf9f4;
+  --color-line: #e2ddd0;
+  --color-ink: #1d2b25;
+  --color-muted: #5b6a62;
+  --color-danger: #a3312a;
+}
+
+/* Add variants based on LiveView classes */
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+/* Make LiveView wrapper divs transparent for layout */
+[data-phx-session], [data-phx-teleported-src] { display: contents }
+
+/* This file is for your main application CSS */
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--color-paper); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-gold-700); outline-offset: 2px; }
+
+/* Status colours, shared by the map, cards and badges */
+.status-available { --status: #4f9a52; --status-soft: #dcefd8; --status-ink: #265c29; }
+.status-booked { --status: #ef8a2e; --status-soft: #ffe5cc; --status-ink: #7f3f05; }
+.status-reserved { --status: #d9c91f; --status-soft: #f8f4bd; --status-ink: #5c5408; }
+.status-sold { --status: #a80e04; --status-soft: #f9dcd9; --status-ink: #8a0d05; }
+.status-development { --status: #4f7ba8; --status-soft: #dbe7f3; --status-ink: #2a4c70; }
+
+.map-plot { cursor: pointer; outline: none; transition: opacity 200ms; }
+.map-plot polygon {
+  fill: color-mix(in srgb, var(--status) 62%, white);
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: fill 150ms;
+}
+.map-plot:hover polygon { fill: var(--status); }
+.map-plot:focus-visible polygon, .map-plot.is-selected polygon {
+  fill: var(--status);
+  stroke: var(--color-ink);
+  stroke-width: 5;
+}
+.map-plot.is-dimmed { opacity: 0.22; }
+.map-plot text { fill: #14241c; font-weight: 700; text-anchor: middle; pointer-events: none; }
+.map-plot.status-sold text { fill: #fff; }
+.map-plot.status-sold polygon { fill: color-mix(in srgb, var(--status) 88%, white); }
+.map-plot.status-reserved text, .map-plot.status-booked text { fill: #14241c !important; }
+.map-plot:hover text, .map-plot:focus-visible text, .map-plot.is-selected text { fill: #fff; }
+.map-canvas { touch-action: pan-y; }
+.map-canvas.is-zoomed { touch-action: none; cursor: grab; }
+
+h1, h2 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+
+/* Over the hero, the header starts clear and turns solid on scroll. Browsers
+   without scroll-driven animations keep the solid header. */
+@supports (animation-timeline: scroll()) {
+  .header-overlay {
+    animation: header-solid linear both;
+    animation-timeline: scroll();
+    animation-range: 0 60vh;
+  }
+}
+@keyframes header-solid {
+  from, 60% { background-color: transparent; }
+  to { background-color: var(--color-forest-900); }
+}
+
+.landing-photo { animation: hero-settle 2.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes hero-settle { from { transform: scale(1.06); } }
+.photo-shade {
+  background:
+    linear-gradient(to top, rgb(9 26 19 / 0.92), rgb(9 26 19 / 0.6) 38%, transparent 72%),
+    linear-gradient(to bottom, rgb(9 26 19 / 0.6), transparent 22%);
+}
+
+@media (min-width: 64rem) {
+  .photo-shade {
+    background:
+      linear-gradient(to top, rgb(9 26 19 / 0.82), rgb(9 26 19 / 0.5) 24%, transparent 48%),
+      linear-gradient(to bottom, rgb(9 26 19 / 0.5), transparent 16%);
+  }
+}
+
+.photo { overflow: hidden; border-radius: 0.375rem; background: var(--color-forest-100); }
+.photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1); }
+.photo:hover img { transform: scale(1.025); }
+
+/* Slow cinematic drift. The scale always exceeds the pan, so no edge shows. */
+.landing-drift { animation: landing-drift 16s ease-in-out infinite alternate; will-change: transform; }
+@keyframes landing-drift {
+  from { transform: scale(1.04) translate(1.5%, 1%); }
+  to { transform: scale(1.18) translate(-4%, -2.5%); }
+}
+.is-paused .landing-drift { animation-play-state: paused; }
+.drift-play, .is-paused .drift-pause { display: none; }
+.is-paused .drift-play { display: inline-block; }
+@media (prefers-reduced-motion: reduce) { #hero-motion { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
